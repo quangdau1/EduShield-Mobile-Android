@@ -1,0 +1,52 @@
+name: Bien dich CaiDat_EduShield_Mobile.apk
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Tai ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Cai dat Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cai dat Gradle 8.4
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
+
+      - name: Bien dich ung dung Android (.APK)
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Doi ten tep thanh CaiDat_EduShield_Mobile.apk
+        run: |
+          mkdir -p release_apk
+          cp app/build/outputs/apk/debug/app-debug.apk release_apk/CaiDat_EduShield_Mobile.apk
+          ls -lh release_apk/CaiDat_EduShield_Mobile.apk
+
+      - name: Xuat tep CaiDat_EduShield_Mobile.apk (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CaiDat_EduShield_Mobile
+          path: release_apk/CaiDat_EduShield_Mobile.apk
+          retention-days: 90
+
+      - name: Phat hanh tren trang Releases (Tai nhanh 1 cham)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1-android
+          name: EduShield Mobile v1.1 (Android APK)
+          body: Tep cai dat chinh thuc danh cho dien thoai va may tinh bang Android.
+          files: release_apk/CaiDat_EduShield_Mobile.apk

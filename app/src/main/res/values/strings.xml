@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EduShield Mobile</string>
+    <string name="accessibility_service_label">EduShield Mobile - Bảo vệ giờ học</string>
+    <string name="accessibility_service_desc">Giám sát ứng dụng được phép dùng, chặn chia đôi màn hình trái phép và ngăn gỡ bỏ ứng dụng.</string>
+    <string name="device_admin_desc">Ngăn trẻ tự ý gỡ cài đặt EduShield Mobile khi chưa có sự đồng ý của phụ huynh.</string>
+</resources>
