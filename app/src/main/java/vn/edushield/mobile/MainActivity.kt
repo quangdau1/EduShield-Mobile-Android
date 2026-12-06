@@ -1,4 +1,5 @@
 package vn.edushield.mobile
+import android.view.accessibility.AccessibilityManager
 
 import android.Manifest
 import android.accessibilityservice.AccessibilityManager
